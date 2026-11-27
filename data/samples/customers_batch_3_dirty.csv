@@ -1,0 +1,9 @@
+customer_id,full_name,email,phone,country,segment,total_spend,status,updated_at
+CUST-1029,Caleb Mercer,caleb.mercer@summit.us,+1-312-555-0129,USA,Enterprise,7800.00,active,2026-11-20T10:00:00Z
+CUST-1030,Diana Prince,not-a-valid-email,+1-202-555-0130,USA,Enterprise,15000.00,active,2026-11-20T10:05:00Z
+CUST-1031,Ethan Hunt,ethan.hunt@imf.org,+1-703-555-0131,US,Mid-Market,-450.00,active,2026-11-20T10:10:00Z
+CUST-1032,,missing.name@example.com,+1-415-555-0132,USA,SMB,320.00,active,2026-11-20T10:15:00Z
+CUST-1033,Fiona Gallagher,fiona.g@northside.org,+1-773-555-0133,USA,SMB,1120.40,active,2026-11-20T10:20:00Z
+CUST-1034,George Costanza,george@vandelay.com,+1-212-555-0134,US,Mid-Market,2100.00,active,invalid-timestamp
+CUST-1035,Hannah Abbott,hannah.abbott@finch.uk,+44 20 5550 0135,UK,Enterprise,6490.00,active,2026-11-20T10:30:00Z
+CUST-1036,Ian Malcolm,ian.malcolm@chaos.io,+1-512-555-0136,United States,Enterprise,14200.00,active,2026-11-20T10:35:00Z

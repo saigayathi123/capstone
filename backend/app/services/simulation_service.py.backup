@@ -1,0 +1,152 @@
+"""Controlled failure simulation service: injects DB, data-quality, and stream errors on demand."""
+
+from __future__ import annotations
+
+import uuid
+from datetime import datetime, timezone
+from typing import Any, Optional
+
+from sqlalchemy.orm import Session
+
+from app.models import DeadLetterRecord, FailureLog, RecoveryHistory, SourceData
+from app.pipeline.failure_detector import FailureSeverity, FailureType, record_failure
+from app.pipeline.recovery_engine import _persist_recovery_attempt
+
+
+class SimulatedDatabaseConnectionError(Exception):
+    """Raised by the failure simulator to mimic a transient DB outage."""
+
+
+class SimulatedDataQualityError(Exception):
+    """Raised by the failure simulator to mimic corrupt / invalid records."""
+
+
+class SimulatedStreamInterruptionError(Exception):
+    """Raised by the failure simulator to mimic a mid-stream processing interruption."""
+
+
+SIMULATION_REGISTRY: dict[str, type[Exception]] = {
+    "db_connection": SimulatedDatabaseConnectionError,
+    "data_quality":  SimulatedDataQualityError,
+    "stream_interrupt": SimulatedStreamInterruptionError,
+}
+
+
+def simulate_failure(
+    db: Session,
+    failure_mode: str,
+    *,
+    affected_records: int = 3,
+    trigger_recovery: bool = True,
+    max_retries: int = 3,
+) -> dict[str, Any]:
+    """Inject a named failure scenario, log it, optionally execute simulated recovery, return a report."""
+    run_id = f"sim-{uuid.uuid4().hex[:10]}"
+    now_utc = datetime.now(timezone.utc)
+
+    exc_cls = SIMULATION_REGISTRY.get(failure_mode)
+    if exc_cls is None:
+        raise ValueError(
+            f"Unknown failure_mode '{failure_mode}'. "
+            f"Valid modes: {list(SIMULATION_REGISTRY.keys())}"
+        )
+
+    # --- Raise, classify, and record the simulated error ---
+    try:
+        raise exc_cls(
+            f"[SIMULATED] {failure_mode.upper()} error triggered by user "
+            f"at {now_utc.isoformat()} (affected_records={affected_records})"
+        )
+    except Exception as exc:
+        failure_log = record_failure(
+            db,
+            exc,
+            run_id=run_id,
+            is_simulated=True,
+        )
+
+    recovery_steps: list[dict[str, Any]] = []
+    final_status: str = "DETECTED"
+
+    if trigger_recovery:
+        # --- Simulate retry/recovery sequence without real I/O ---
+        from app.pipeline.recovery_engine import compute_backoff
+
+        for attempt in range(1, max_retries + 1):
+            backoff = compute_backoff(attempt, jitter=False)
+            is_last = attempt == max_retries
+            attempt_status = "RECOVERED" if is_last else "RETRYING"
+            strategy = (
+                "CHECKPOINT_RECOVERY"
+                if failure_mode == "stream_interrupt"
+                else "EXPONENTIAL_BACKOFF_RETRY"
+            )
+            history_row = _persist_recovery_attempt(
+                db,
+                run_id=run_id,
+                failure_log_id=failure_log.id,
+                attempt=attempt,
+                max_attempts=max_retries,
+                backoff_seconds=backoff,
+                strategy=strategy,
+                status=attempt_status,
+                details=(
+                    f"Simulated recovery attempt {attempt}/{max_retries} "
+                    f"for mode='{failure_mode}'. "
+                    + ("Recovery successful." if is_last else f"Waiting {backoff:.2f}s before retry.")
+                ),
+            )
+            recovery_steps.append(
+                {
+                    "attempt": attempt,
+                    "status": attempt_status,
+                    "backoff_seconds": backoff,
+                    "strategy": strategy,
+                    "history_id": history_row.id,
+                }
+            )
+
+        # Mark the failure resolved once simulated recovery completes
+        failure_log.resolved = True
+        failure_log.resolved_at = datetime.now(timezone.utc)
+        db.commit()
+        db.refresh(failure_log)
+        final_status = "RECOVERED"
+
+    # --- Inject invalid source_data rows so the dead-letter path is exercised ---
+    if failure_mode == "data_quality" and affected_records > 0:
+        for i in range(affected_records):
+            cid = f"SIM-DLQ-{run_id[:6].upper()}-{i + 1:03d}"
+            db.add(SourceData(
+                source_file="__simulation__",
+                dataset_name="simulation",
+                row_number=i + 1,
+                customer_id=cid,
+                processed_status="QUARANTINED",
+                raw_payload={"customer_id": cid, "note": "simulated invalid record"},
+            ))
+            db.add(DeadLetterRecord(
+                run_id=run_id,
+                source_file="__simulation__",
+                customer_id=cid,
+                raw_payload={"customer_id": cid, "note": "simulated invalid record"},
+                validation_errors=(
+                    "SIMULATED: missing email; negative total_spend; invalid timestamp"
+                ),
+                reprocessed=False,
+            ))
+        db.commit()
+
+    return {
+        "run_id": run_id,
+        "failure_mode": failure_mode,
+        "failure_log_id": failure_log.id,
+        "failure_type": failure_log.failure_type,
+        "severity": failure_log.severity,
+        "is_simulated": True,
+        "trigger_recovery": trigger_recovery,
+        "affected_records": affected_records,
+        "recovery_steps": recovery_steps,
+        "final_status": final_status,
+        "simulated_at": now_utc.isoformat(),
+    }

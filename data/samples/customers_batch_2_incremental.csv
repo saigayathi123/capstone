@@ -1,0 +1,13 @@
+customer_id,full_name,email,phone,country,segment,total_spend,status,updated_at
+CUST-1002,Bob Smith,bob.smith@acme.io,555-0102,United States,Enterprise,5420.00,active,2026-11-10T08:00:00Z
+CUST-1008,Henry Wu,henry.wu@umbrella.net,+1-555-0108,Canada,Mid-Market,1650.25,active,2026-11-10T08:10:00Z
+CUST-1021,Uma Patel,uma.patel@nimbus.io,+91-98201-01021,India,Enterprise,9100.00,active,2026-11-10T08:20:00Z
+CUST-1021,Uma Patel,uma.patel@nimbus.io,+91-98201-01021,India,Enterprise,9350.00,active,2026-11-10T08:25:00Z
+CUST-1022,Victor Hugo,victor.hugo@lumiere.fr,+33 1 55 50 01 22,France,Mid-Market,2480.00,active,2026-11-10T08:30:00Z
+CUST-1023,Wendy Zhao,wendy.zhao@jade.hk,+852 5550 0123,Hong Kong,Enterprise,13400.50,active,2026-11-10T08:35:00Z
+CUST-1024,Xavier Cruz,xavier.cruz@solaris.mx,+52 55 5550 0124,Mexico,SMB,890.00,active,2026-11-10T08:40:00Z
+CUST-1025,Yuki Tanaka,yuki.tanaka@kaze.jp,+81 3 5550 0125,Japan,Enterprise,10750.00,active,2026-11-10T08:45:00Z
+CUST-1026,Zara Ahmed,zara.ahmed@oasis.ae,+971 4 555 0126,UAE,Mid-Market,4120.75,active,2026-11-10T08:50:00Z
+CUST-1027,Arthur Pendelton,arthur@camelot.uk,+44 20 5550 0127,UK,SMB,620.00,active,2026-11-10T08:55:00Z
+CUST-1028,Beatrice Rossi,b.rossi@veloce.it,+39 02 5550 0128,Italy,Mid-Market,3340.00,active,2026-11-10T09:00:00Z
+CUST-1028,Beatrice Rossi,b.rossi@veloce.it,+39 02 5550 0128,Italy,Mid-Market,3340.00,active,2026-11-10T09:00:00Z

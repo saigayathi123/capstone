@@ -1,0 +1,21 @@
+customer_id,full_name,email,phone,country,segment,total_spend,status,updated_at
+CUST-1001,  alice johnson ,ALICE.JOHNSON@Example.COM,+1-555-0101,us,Enterprise,4250.50,active,2026-11-01T09:00:00Z
+CUST-1002,Bob Smith,bob.smith@acme.io,555-0102,USA,Mid-Market,1890.00,active,2026-11-01T09:05:00Z
+CUST-1003,Carla Mendez,carla.mendez@globex.com,+44 20 7946 0921,uk,Enterprise,9320.75,active,2026-11-01T09:10:00Z
+CUST-1004,David Kim,david.kim@initech.co,+82-2-555-0104,South Korea,SMB,640.00,active,2026-11-01T09:15:00Z
+CUST-1005,Elena Rostova,elena.rostova@soylent.org,+49 30 5550105,Germany,Enterprise,12400.00,active,2026-11-01T09:20:00Z
+CUST-1006,Farhan Ali,farhan.ali@stark.dev,+91-98200-01006,india,Mid-Market,3120.25,active,2026-11-01T09:25:00Z
+CUST-1007,Grace Hopper,grace@navy.mil,+1-555-0107,United States,Enterprise,15800.00,active,2026-11-01T09:30:00Z
+CUST-1008,Henry Wu,henry.wu@umbrella.net,+1-555-0108,Canada,SMB,495.80,inactive,2026-11-01T09:35:00Z
+CUST-1009,Irene Adler,irene@bakerst.co.uk,+44-20-5550-0109,United Kingdom,Mid-Market,2740.00,active,2026-11-01T09:40:00Z
+CUST-1010,Javier Ruiz,javier.ruiz@nova.es,+34 91 555 0110,Spain,SMB,875.40,active,2026-11-01T09:45:00Z
+CUST-1011,Kavita Rao,kavita.rao@zenith.in,+91 98111 01011,IN,Enterprise,7640.00,active,2026-11-01T09:50:00Z
+CUST-1012,Liam O'Connor,liam.oconnor@emerald.ie,+353 1 555 0112,Ireland,Mid-Market,2180.60,active,2026-11-01T09:55:00Z
+CUST-1013,Maya Lin,maya.lin@pacific.sg,+65 6555 0113,Singapore,Enterprise,11250.00,active,2026-11-01T10:00:00Z
+CUST-1014,Noah Brooks,noah.brooks@vertex.ca,+1-416-555-0114,CA,SMB,520.00,active,2026-11-01T10:05:00Z
+CUST-1015,Olivia Chen,olivia.chen@horizon.au,+61 2 5550 0115,Australia,Mid-Market,3890.15,active,2026-11-01T10:10:00Z
+CUST-1016,Priya Nair,priya.nair@aurora.in,+91-98450-01016,India,Enterprise,6420.90,active,2026-11-01T10:15:00Z
+CUST-1017,Quentin Blake,q.blake@atlas.fr,+33 1 55 50 01 17,France,SMB,710.00,inactive,2026-11-01T10:20:00Z
+CUST-1018,Rachel Green,rachel@centralperk.com,+1-212-555-0118,USA,Mid-Market,2950.00,active,2026-11-01T10:25:00Z
+CUST-1019,Samuel Osei,samuel.osei@volta.gh,+233 30 555 0119,Ghana,SMB,430.50,active,2026-11-01T10:30:00Z
+CUST-1020,Tessa Vance,tessa.vance@kinetic.de,+49 89 5550120,DE,Enterprise,8940.00,active,2026-11-01T10:35:00Z
